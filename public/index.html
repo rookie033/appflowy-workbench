@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的工作台 · Personal Workbench</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 左侧导航（AppFlowy 风格） -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="workspace-badge" id="workspaceBadge">工</div>
+        <div class="workspace-meta">
+          <div class="workspace-name" id="workspaceName">我的工作台</div>
+          <div class="workspace-sub">本地私有 · 数据自主</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <div class="nav-section-title">工作区</div>
+        <button class="nav-item active" data-view="daily">
+          <span class="nav-icon">☑</span><span>每日清单</span>
+        </button>
+        <button class="nav-item" data-view="recurring">
+          <span class="nav-icon">🔁</span><span>周期任务</span>
+        </button>
+        <button class="nav-item" data-view="painpoints">
+          <span class="nav-icon">🧩</span><span>痛点库</span>
+        </button>
+        <button class="nav-item" data-view="learning">
+          <span class="nav-icon">📚</span><span>学习计划</span>
+        </button>
+        <button class="nav-item" data-view="knowledge">
+          <span class="nav-icon">🧠</span><span>知识库</span>
+        </button>
+        <div class="nav-section-title">系统</div>
+        <button class="nav-item" data-view="settings">
+          <span class="nav-icon">⚙</span><span>设置</span>
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="status-dot" id="statusDot"></div>
+        <span id="statusText">连接中…</span>
+      </div>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb">
+          <span id="crumbWorkspace">我的工作台</span>
+          <span class="crumb-sep">/</span>
+          <span id="crumbView">每日清单</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost" id="btnRemind" title="立即检查提醒">🔔 检查提醒</button>
+          <button class="btn btn-ghost" id="btnExport" title="导出全部数据">⬇ 导出</button>
+          <label class="btn btn-ghost" title="导入数据">⬆ 导入<input type="file" id="fileImport" accept="application/json" hidden></label>
+        </div>
+      </header>
+
+      <div class="view-container" id="viewContainer">
+        <!-- 由 app.js 动态渲染 -->
+      </div>
+    </main>
+  </div>
+
+  <!-- 通用弹窗 -->
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal-card" id="modalCard">
+      <div class="modal-head">
+        <h3 id="modalTitle">编辑</h3>
+        <button class="icon-btn" id="modalClose">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" id="modalCancel">取消</button>
+        <button class="btn btn-primary" id="modalSave">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/views.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

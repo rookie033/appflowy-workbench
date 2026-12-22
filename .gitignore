@@ -1,0 +1,9 @@
+# 运行数据（个人数据不入库，页面支持导出/导入备份）
+data/db.json
+data/*.tmp
+
+# 系统文件
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
